@@ -1,0 +1,99 @@
+/* ════════════════════════════════════════════
+   GLOBAL CSS — Reset + Animations + Utilities
+   ════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #FFFFFF;
+  color: #1E293B;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+img { display: block; }
+ul, ol { list-style: none; }
+input, select, textarea { font-family: inherit; outline: none; }
+select { cursor: pointer; }
+::selection { background: rgba(201,168,76,.25); color: #0B2545; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F8FAFC; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #C9A84C; }
+
+/* ── Keyframes ── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes scaleIn  { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
+@keyframes slideRight { from { transform:translateX(-100%); } to { transform:translateX(0); } }
+@keyframes spin     { to { transform:rotate(360deg); } }
+@keyframes pulse    { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+@keyframes shimmer  { 0%{background-position:-600px 0;} 100%{background-position:600px 0;} }
+@keyframes kenBurns { 0%{transform:scale(1.06);} 100%{transform:scale(1);} }
+@keyframes pulseGold { 0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.4);} 70%{box-shadow:0 0 0 10px rgba(201,168,76,0);} }
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+
+/* Animation classes */
+.anim-fadeUp    { animation: fadeUp    .55s cubic-bezier(.22,1,.36,1) both; }
+.anim-fadeDown  { animation: fadeDown  .4s  cubic-bezier(.22,1,.36,1) both; }
+.anim-fadeIn    { animation: fadeIn    .35s ease both; }
+.anim-scaleIn   { animation: scaleIn   .4s  cubic-bezier(.22,1,.36,1) both; }
+.d1 { animation-delay:.08s; } .d2 { animation-delay:.16s; }
+.d3 { animation-delay:.24s; } .d4 { animation-delay:.32s; }
+.d5 { animation-delay:.40s; } .d6 { animation-delay:.48s; }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Spinner */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: inline-block; flex-shrink: 0;
+}
+.spinner-gold {
+  border-color: rgba(201,168,76,.3);
+  border-top-color: #C9A84C;
+}
+.spinner-navy {
+  border-color: rgba(11,37,69,.2);
+  border-top-color: #0B2545;
+}
+
+/* Utilities */
+.truncate-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.truncate-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.no-scroll  { scrollbar-width:none; -ms-overflow-style:none; }
+.no-scroll::-webkit-scrollbar { display:none; }
+
+/* Focus visible — accessibility */
+:focus-visible { outline: 3px solid rgba(201,168,76,.7); outline-offset: 2px; border-radius: 4px; }
+
+/* Range input */
+input[type="range"] { accent-color: #C9A84C; }
+
+/* Smooth image loading */
+img { transition: opacity .3s ease; }
+img[loading] { opacity: 0; }
+img.loaded { opacity: 1; }
